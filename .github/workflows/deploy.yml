@@ -8,13 +8,17 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
       - uses: actions/checkout@v3
-
       - run: docker login -u ${{ secrets.DOCKER_USERNAME }} -p ${{ secrets.DOCKER_PASSWORD }}
-      - run: docker build -t whiteandb/docker-fibonacci-project1 -f ./client/Dockerfile.dev ./client
-      - run: docker run -e CI=true whiteandb/docker-fibonacci-project1 npm test
-      - run: docker build -t whiteandb/docker-fibonacci-project1 ./client
-      - run: docker build -t whiteandb/docker-fibonacci-project1 ./nginx
-      - run: docker build -t whiteandb/docker-fibonacci-project1 ./server
-      - run: docker build -t whiteandb/docker-fibonacci-project1 ./worker
+      - run: docker build -t whiteandb/docker-fibonacci-project1-test -f ./client/Dockerfile.dev ./client
+      - run: docker run -e CI=true whiteandb/docker-fibonacci-project1-test npm test
+
+      - run: docker build -t whiteandb/docker-fibonacci-project1-client ./client
+      - run: docker build -t whiteandb/docker-fibonacci-project1-nginx ./nginx
+      - run: docker build -t whiteandb/docker-fibonacci-project1-server ./server
+      - run: docker build -t whiteandb/docker-fibonacci-project1-worker ./worker
+
+      - run: docker push whiteandb/docker-fibonacci-project1-client
+      - run: docker push whiteandb/docker-fibonacci-project1-nginx
+      - run: docker push whiteandb/docker-fibonacci-project1-server
+      - run: docker push whiteandb/docker-fibonacci-project1-worker
